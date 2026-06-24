@@ -1,0 +1,29 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Innovator Projects">
+  <defs>
+    <radialGradient id="glow" cx="120" cy="160" r="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="120" cy="155" r="95" fill="url(#glow)" />
+
+  <!-- Central arrow/peak -->
+  <path d="M120 40 L138 165 L120 150 L102 165 Z" fill="url(#sheen)" />
+
+  <!-- Left wing -->
+  <path d="M120 60 L70 180 L88 165 L120 100 Z" fill="url(#sheen)" opacity="0.96" />
+
+  <!-- Right wing -->
+  <path d="M120 60 L170 180 L152 165 L120 100 Z" fill="url(#sheen)" opacity="0.96" />
+
+  <!-- Inner cuts / base notches (creates the tripod feet) -->
+  <path d="M70 180 L80 200 L92 178 Z" fill="#000000" />
+  <path d="M170 180 L160 200 L148 178 Z" fill="#000000" />
+  <path d="M120 150 L112 178 L120 175 L128 178 Z" fill="#000000" />
+</svg>
