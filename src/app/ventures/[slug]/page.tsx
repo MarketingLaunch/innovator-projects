@@ -51,6 +51,17 @@ export default async function VenturePage({
           {venture.blurb}
         </p>
 
+        {venture.platformUrl && (
+          <a
+            href={venture.platformUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md bg-white text-black px-6 py-3 text-sm font-medium tracking-tight hover:bg-white/85 transition mb-8"
+          >
+            {venture.platformCta ?? "Visit platform →"}
+          </a>
+        )}
+
         {venture.status && (
           <div className="border-t border-white/10 pt-6">
             <div className="font-mono text-[10px] uppercase tracking-[0.32em] text-white/40 mb-2">

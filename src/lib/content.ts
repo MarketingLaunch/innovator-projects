@@ -15,6 +15,9 @@ export type Venture = {
   role: string;
   blurb: string;
   status?: string;
+  /** Live platform / product URL. Renders as a CTA button on the venture page. */
+  platformUrl?: string;
+  platformCta?: string;
 };
 
 export type Phase = {
@@ -45,9 +48,11 @@ export const VENTURES: Venture[] = [
     slug: "stratintel",
     name: "Stratintel",
     tier: 1,
-    role: "Data + intelligence platform",
+    role: "Strategic intelligence platform",
     blurb:
       "Continuously-updated, structured intelligence for funds, corp-dev teams, and strategy groups. Shares signal infrastructure with our internal Idea Lab.",
+    platformUrl: "https://stratintel.lovable.app",
+    platformCta: "Enter Stratintel →",
   },
 ];
 
