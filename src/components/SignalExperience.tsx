@@ -343,7 +343,19 @@ export function SignalExperience() {
       if (document.hidden) return;
 
       const elapsed = clock.getElapsedTime();
-      const raw = clamp01((window.scrollY - top) / trackLen);
+      const rawRaw = (window.scrollY - top) / trackLen;
+
+      // Hard cutoff once we've scrolled past the intro's own container.
+      // Without this, the fixed layer keeps painting (even at ~2% opacity
+      // the scaled logo card ghosts through into the Frontiers section).
+      if (rawRaw >= 1.02) {
+        fixedLayer.style.visibility = "hidden";
+        smoothed = 1;
+        return;
+      }
+      fixedLayer.style.visibility = "visible";
+
+      const raw = clamp01(rawRaw);
       if (smoothed < 0) smoothed = raw;
       smoothed += (raw - smoothed) * 0.085;
       const p = smoothed;
@@ -351,7 +363,7 @@ export function SignalExperience() {
       // entrance fade (first ~1.2s)
       const introT = clamp01(elapsed / 1.2);
       fixedLayer.style.opacity = String(
-        introT * (1 - smoothstep(p, 0.985, 1.0) * 0.98),
+        introT * (1 - smoothstep(p, 0.985, 1.0)),
       );
 
       // formation + part-push
