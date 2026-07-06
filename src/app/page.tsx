@@ -1,49 +1,19 @@
 import Link from "next/link";
-import { Card, CardHeader, Pill } from "@/components/Card";
-import { Logo } from "@/components/Logo";
+import { Pill } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
+import { SignalExperience } from "@/components/SignalExperience";
+import { FrontierExperience } from "@/components/FrontierExperience";
 import { PHASES, TIERS, VENTURES } from "@/lib/content";
 
 export default function Home() {
   return (
     <div className="-mx-6 sm:-mx-0">
-      {/* ═══════════════════════════════════════════ HERO ═══ */}
-      <section className="atmosphere relative flex min-h-[100svh] flex-col items-center justify-center px-6">
-        <Reveal duration={1400}>
-          <Logo
-            size="xl"
-            className="drift-slow drop-shadow-[0_0_80px_rgba(255,255,255,0.18)]"
-          />
-        </Reveal>
+      {/* ═══════════════ CINEMATIC 3D INTRO — Signal from Noise ═══ */}
+      <SignalExperience />
 
-        <Reveal delay={400} duration={1200} y={20}>
-          <div className="mt-10 text-center">
-            <div className="font-mono text-[10px] uppercase tracking-[0.5em] text-white/35 mb-6">
-              The Innovator Projects
-            </div>
-            <h1 className="display-xxl text-white text-[clamp(3.5rem,9vw,8rem)]">
-              Innovating
-              <br />
-              the&nbsp;Future.
-            </h1>
-          </div>
-        </Reveal>
-
-        <Reveal delay={900} duration={1200}>
-          <p className="mt-12 max-w-2xl text-center text-white/55 text-base sm:text-lg leading-relaxed font-light">
-            We don&apos;t invest in founders. We become them. An AI-native
-            venture studio that conceives, builds, launches, and scales
-            companies at the speed of software.
-          </p>
-        </Reveal>
-
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <div className="scroll-hint font-mono text-[9px] uppercase tracking-[0.4em] text-white/40">
-            Scroll
-          </div>
-          <div className="h-12 w-px bg-gradient-to-b from-white/40 to-transparent" />
-        </div>
-      </section>
+      {/* Everything below scrolls in over the cinematic layer.
+          Solid black background so the fixed canvas never bleeds through. */}
+      <div className="relative z-10 bg-black">
 
       {/* ═══════════════════════════════════════════ MANIFESTO ═══ */}
       <section className="relative section-pad px-6">
@@ -98,6 +68,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══════════ FRONTIERS — 3D morphing industry journey ═══ */}
+      <section className="relative section-pad px-6">
+        <div className="rule-hairline absolute inset-x-0 top-0" />
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-white/30 mb-3">
+              02 — Frontiers
+            </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <h2 className="display-xl text-white text-[clamp(2.2rem,5vw,4rem)] max-w-3xl">
+              Five frontiers.
+              <br />
+              <span className="text-white/35">One conviction.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={300}>
+            <p className="mt-6 text-white/50 max-w-xl text-base leading-relaxed">
+              We concentrate where intelligent software compounds — five
+              domains that will define the next fifty years. Keep scrolling.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <FrontierExperience />
+
       {/* ═══════════════════════════════════════════ PIPELINE ═══ */}
       <section className="relative section-pad px-6 bg-gradient-to-b from-black via-[#06060a] to-black">
         <div className="rule-hairline absolute inset-x-0 top-0" />
@@ -106,7 +103,7 @@ export default function Home() {
             <div className="flex items-baseline justify-between gap-6 mb-16 flex-wrap">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-white/30 mb-3">
-                  02 — Operating Model
+                  03 — Operating Model
                 </div>
                 <h2 className="display-xl text-white text-[clamp(2.2rem,5vw,4rem)]">
                   The Four-Phase Pipeline.
@@ -147,7 +144,7 @@ export default function Home() {
           <Reveal>
             <div className="mb-16">
               <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-white/30 mb-3">
-                03 — Portfolio Philosophy
+                04 — Portfolio Philosophy
               </div>
               <h2 className="display-xl text-white text-[clamp(2.2rem,5vw,4rem)] max-w-3xl">
                 Three tiers.
@@ -206,7 +203,7 @@ export default function Home() {
             <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-white/30 mb-3">
-                  04 — Portfolio
+                  05 — Portfolio
                 </div>
                 <h2 className="display-xl text-white text-[clamp(2.2rem,5vw,4rem)]">
                   Active Ventures.
@@ -272,6 +269,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      </div>{/* end content-over-canvas wrapper */}
     </div>
   );
 }
